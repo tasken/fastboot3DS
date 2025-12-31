@@ -24,7 +24,7 @@
 #include "arm11/console.h"
 
 
-#define NAND_BACKUP_PATH	"sdmc:/3DS" // NAND backups standard path
+#define NAND_BACKUP_PATH	"sdmc:/3ds/fastboot3DS" // NAND backups standard path
 #define DEVICE_BUFSIZE		(((REG_CFG11_SOCINFO & 2) ? 1024 : 512) * 1024) // 1024 / 512 KiB
 #define PROGRESS_WIDTH		20
 #define SPLASH_DEFAULT_MSEC	1000
