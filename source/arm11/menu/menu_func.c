@@ -996,6 +996,7 @@ u32 menuDumpBootrom(PrintConsole* term_con, PrintConsole* menu_con, u32 param)
 	// dump boot9.bin
 	ee_printf("%-20.20s", "Dump ARM9 bootrom");
 	u8 *dumpPtr = (u8*)AXIWRAM_BASE + AXIWRAM_SIZE - OTP_SIZE - BOOT11_SIZE - BOOT9_SIZE;
+	fsCreateFileWithPath("sdmc:/3ds/fastboot3DS/boot9.bin");
 	bool valid = fsQuickCreate("sdmc:/3ds/fastboot3DS/boot9.bin", dumpPtr, BOOT9_SIZE);
 	ee_printf(valid ? ESC_SCHEME_GOOD "success\n" ESC_RESET : ESC_SCHEME_BAD "failed!\n" ESC_RESET);
 	updateScreens();
@@ -1003,6 +1004,7 @@ u32 menuDumpBootrom(PrintConsole* term_con, PrintConsole* menu_con, u32 param)
 	// dump boot11.bin
 	ee_printf("%-20.20s", "Dump ARM11 bootrom");
 	dumpPtr += BOOT9_SIZE;
+	fsCreateFileWithPath("sdmc:/3ds/fastboot3DS/boot11.bin");
 	valid = fsQuickCreate("sdmc:/3ds/fastboot3DS/boot11.bin", dumpPtr, BOOT11_SIZE);
 	ee_printf(valid ? ESC_SCHEME_GOOD "success\n" ESC_RESET : ESC_SCHEME_BAD "failed!\n" ESC_RESET);
 	updateScreens();
@@ -1010,6 +1012,7 @@ u32 menuDumpBootrom(PrintConsole* term_con, PrintConsole* menu_con, u32 param)
 	// dump otp.bin
 	ee_printf("%-20.20s", "Dump OTP");
 	dumpPtr += BOOT11_SIZE;
+	fsCreateFileWithPath("sdmc:/3ds/fastboot3DS/otp.bin");
 	valid = fsQuickCreate("sdmc:/3ds/fastboot3DS/otp.bin", dumpPtr, OTP_SIZE);
 	ee_printf(valid ? ESC_SCHEME_GOOD "success\n" ESC_RESET : ESC_SCHEME_BAD "failed!\n" ESC_RESET);
 	updateScreens();
